@@ -1,0 +1,193 @@
+{% extends "Royal_Stay/base.html" %}
+
+
+{% block content %}
+
+
+
+<section class="payment-section">
+
+
+<div class="container py-5">
+
+
+
+<div class="row justify-content-center">
+
+
+
+<div class="col-lg-6">
+
+
+
+<div class="payment-card">
+
+
+
+<h2 class="text-center mb-4">
+
+Payment Details
+
+</h2>
+
+
+
+
+<div class="payment-summary">
+
+
+
+<h4>
+
+Booking Summary
+
+</h4>
+
+
+
+<hr>
+
+
+
+<p>
+
+<strong>Guest Name:</strong>
+
+{{booking.user.username}}
+
+</p>
+
+
+
+
+<p>
+
+<strong>Room:</strong>
+
+{{booking.room.room_name}}
+
+</p>
+
+
+
+
+<p>
+
+<strong>Room Type:</strong>
+
+{{booking.room.room_type}}
+
+</p>
+
+
+
+
+
+<p>
+
+<strong>Check In:</strong>
+
+{{booking.check_in}}
+
+</p>
+
+
+
+
+<p>
+
+<strong>Check Out:</strong>
+
+{{booking.check_out}}
+
+</p>
+
+
+
+
+
+<p>
+
+<strong>Guests:</strong>
+
+{{booking.guests}}
+
+</p>
+
+
+
+
+<hr>
+
+
+
+
+<h3 class="price">
+
+Total Amount:
+
+₹ {{booking.total_amount}}
+
+</h3>
+
+
+
+</div>
+
+
+
+
+
+<form method="POST">
+
+
+{% csrf_token %}
+
+
+
+
+<button type="submit"
+class="btn royal-btn w-100 btn-lg mt-4">
+
+
+Pay Now
+
+
+</button>
+
+
+
+</form>
+
+
+
+
+<p class="text-center mt-3 text-muted">
+
+
+Secure Payment Gateway
+
+
+</p>
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+{% endblock %}

@@ -1,0 +1,401 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    font-family:'Segoe UI', sans-serif;
+
+    background:#f8f6fb;
+
+    color:#333;
+
+}
+
+a{
+    text-decoration:none;
+}
+.royal-nav{
+
+    background:#2b0a3d;
+
+    padding:15px 0;
+
+}
+
+
+.logo{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#d4af37 !important;
+
+}
+
+
+.nav-link{
+
+    color:white !important;
+
+    margin-left:20px;
+
+    font-size:17px;
+
+}
+
+
+.nav-link:hover{
+
+    color:#d4af37 !important;
+
+}
+
+
+
+
+.logout-btn{
+
+    color:#fff !important;
+
+}
+.hero-section{
+
+    height:600px;
+
+    background-image:url('/static/images/hotel.jpg');
+
+    background-size:cover;
+
+    background-position:center;
+
+}
+
+
+.hero-overlay{
+
+    height:100%;
+
+    background:rgba(0,0,0,0.55);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:white;
+
+}
+
+
+.hero-section h1{
+
+    font-size:60px;
+
+    font-weight:800;
+
+}
+
+.hero-section p{
+
+    font-size:25px;
+
+    margin:20px 0;
+
+}
+.royal-btn{
+
+    background:#d4af37;
+
+    color:#2b0a3d;
+
+    padding:12px 30px;
+
+    border-radius:30px;
+
+    font-weight:700;
+
+    border:none;
+
+}
+
+
+.royal-btn:hover{
+
+    background:#2b0a3d;
+
+    color:white;
+
+}
+
+.section-title{
+
+    color:#2b0a3d;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+}
+.room-card{
+
+    background:white;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+
+    transition:0.3s;
+
+}
+
+
+
+.room-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+
+
+.room-card img{
+
+    height:250px;
+
+    width:100%;
+
+    object-fit:cover;
+
+}
+
+
+
+.room-content{
+
+    padding:20px;
+
+}
+
+
+
+.room-card h3{
+
+    color:#2b0a3d;
+
+}
+
+
+.price{
+
+    color:#b8860b;
+
+    font-weight:700;
+
+}
+.facility-card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+
+    height:100%;
+
+}
+.facility-card h3{
+
+    font-size:40px;
+
+}
+.room-main-image{
+
+    width:100%;
+
+    height:500px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+}
+
+
+.gallery-image{
+    height:250px;
+    width:100%;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.room-title{
+    color:#2b0a3d;
+    font-weight:800;
+}
+.booking-card,
+.booking-form-card,
+.payment-card,
+.auth-card,
+.success-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.booking-card img{
+    height:300px;
+    width:100%;
+    object-fit:cover;
+    border-radius:15px;
+}
+.payment-summary{
+    background:#faf7ff;
+    padding:20px;
+    border-radius:15px;
+}
+.success-icon{
+    width:80px;
+    height:80px;
+    margin:auto;
+    background:#2b0a3d;
+    color:#d4af37;
+    border-radius:50%;
+    font-size:50px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.success-card h1{
+    color:#2b0a3d;
+}
+.dashboard-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+.dashboard-image{
+    height:100%;
+    width:100%;
+    object-fit:cover;
+}
+.auth-section{
+    min-height:80vh;
+    display:flex;
+    align-items:center;
+}
+.auth-card h2{
+    color:#2b0a3d;
+    font-weight:700;
+}
+.booking-banner{
+    background:#2b0a3d;
+    color:white;
+    padding:60px 0;}
+
+.booking-banner h2{
+    margin-bottom:25px;
+}
+.royal-footer{
+
+    background:#2b0a3d;
+
+    color:white;
+
+    padding:40px 0;
+
+    margin-top:50px;
+
+}
+.royal-footer h4{
+
+    color:#d4af37;
+
+}
+@media(max-width:768px){
+.hero-section h1{
+    font-size:38px;
+}
+.hero-section p{
+    font-size:18px;
+
+}
+.room-main-image{
+    height:300px;
+}
+}
+.login-section{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(20,10,40,.75),rgba(20,10,40,.75)),
+    url("/static/images/hotel.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:80px 15px;
+}
+.login-overlay{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.login-card{
+    width:100%;
+    max-width:520px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:20px;
+    padding:45px;
+    color:#fff;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.login-card h1,
+.login-card h2{
+    color:#FFD54F;
+    font-weight:700;
+    text-align:center;
+    margin-bottom:30px;
+}
+.login-card label{
+    color:#fff;
+    font-weight:600;
+}
+.login-card input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    margin-bottom:20px;
+    background:rgba(255,255,255,.9);
+}
+.login-card input:focus{
+    outline:none;
+    box-shadow:0 0 10px #FFD54F;
+}
+.login-card .btn{
+    width:100%;
+}
+.login-card p,
+.login-card a{
+    color:#fff;
+}
+.login-card a{
+    color:#FFD54F;
+    text-decoration:none;
+}

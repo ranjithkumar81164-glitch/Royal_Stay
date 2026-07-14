@@ -1,0 +1,324 @@
+{% extends "Royal_Stay/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="hero-section"
+style="background-image:
+linear-gradient(rgba(0,0,0,0.60), rgba(0,0,0,0.60)),
+url('{% static "images/hotel.jpg" %}');
+background-size:cover;
+background-position:center;
+height:100vh;">
+
+    <div class="container h-100">
+
+        <div class="row h-100 align-items-center justify-content-center">
+
+            <div class="col-lg-8 text-center text-white">
+
+                <h1 class="display-2 fw-bold mb-4">
+                    Welcome To Royal Stay
+                </h1>
+
+                <p class="lead fs-3 mb-4">
+                    Luxury Rooms • Premium Services • Royal Experience
+                </p>
+
+                <a href="{% url 'rooms' %}" class="btn royal-btn btn-lg px-5">
+                    Explore Rooms
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-9 text-center">
+
+            <h2 class="fw-bold mb-4">
+                Experience Luxury Like Never Before
+            </h2>
+
+            <p class="lead text-muted">
+
+                Royal Stay offers elegant rooms, premium hospitality,
+                delicious dining, swimming pool, spa, fitness center,
+                free Wi-Fi and 24×7 customer support.
+                Every stay is designed to create unforgettable memories.
+
+            </p>
+
+            <a href="{% url 'rooms' %}" class="btn royal-btn btn-lg mt-3">
+
+                Book Your Stay
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="bg-light py-5">
+
+    <div class="container">
+
+        <h2 class="text-center fw-bold mb-5">
+
+            Our Luxury Amenities
+
+        </h2>
+
+        <div class="row text-center">
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="card border-0 shadow h-100">
+
+                    <div class="card-body">
+
+                        <h1>🏊</h1>
+
+                        <h4>Swimming Pool</h4>
+
+                        <p>Relax with our luxury outdoor pool.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="card border-0 shadow h-100">
+
+                    <div class="card-body">
+
+                        <h1>🍽️</h1>
+
+                        <h4>Restaurant</h4>
+
+                        <p>Premium dining with international cuisine.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="card border-0 shadow h-100">
+
+                    <div class="card-body">
+
+                        <h1>💆</h1>
+
+                        <h4>Spa</h4>
+
+                        <p>Refresh your body and mind.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="card border-0 shadow h-100">
+
+                    <div class="card-body">
+
+                        <h1>🏋️</h1>
+
+                        <h4>Fitness</h4>
+
+                        <p>Modern gym with premium equipment.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="container py-5">
+
+    <h2 class="text-center fw-bold mb-5">
+
+        Featured Rooms
+
+    </h2>
+
+    <div class="row">
+
+        {% for room in featured_rooms %}
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card border-0 shadow-lg h-100">
+
+                {% if room.image %}
+
+                <img src="{{ room.image.url }}"
+                     class="card-img-top"
+                     alt="{{ room.room_name }}"
+                     style="height:250px;object-fit:cover;">
+
+                {% else %}
+
+                <img src="{% static 'images/no-image.jpg' %}"
+                     class="card-img-top"
+                     style="height:250px;object-fit:cover;">
+
+                {% endif %}
+
+                <div class="card-body text-center">
+
+                    <h4>{{ room.room_name }}</h4>
+
+                    <p class="text-muted">
+
+                        {{ room.room_type }}
+
+                    </p>
+
+                    <h4 class="text-warning">
+
+                        ₹ {{ room.price }}
+
+                    </h4>
+
+                    <p>
+
+                        ⭐ {{ room.rating }}
+
+                    </p>
+
+                    <a href="{% url 'room_details' room.id %}"
+
+                       class="btn royal-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center">
+
+            <h3>No Rooms Available</h3>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<section class="py-5 bg-dark text-white">
+
+    <div class="container">
+
+        <h2 class="text-center mb-5">
+
+            Why Choose Royal Stay?
+
+        </h2>
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+
+                <h1>⭐</h1>
+
+                <h4>5 Star Service</h4>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h1>🛏️</h1>
+
+                <h4>Luxury Rooms</h4>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h1>🚗</h1>
+
+                <h4>Free Parking</h4>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h1>📶</h1>
+
+                <h4>Free Wi-Fi</h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section class="booking-banner py-5">
+
+    <div class="container text-center">
+
+        <h2 class="fw-bold">
+
+            Book Your Dream Stay Today
+
+        </h2>
+
+        <p class="lead">
+
+            Luxury Rooms • Best Price • Instant Booking
+
+        </p>
+
+        <a href="{% url 'rooms' %}"
+
+           class="btn royal-btn btn-lg">
+
+            Book Now
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

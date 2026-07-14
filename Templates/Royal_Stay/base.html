@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Royal Stay Luxury Hotel</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark royal-nav sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand logo fw-bold" href="{% url 'home' %}">
+            Royal Stay
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'rooms' %}">
+                        Rooms
+                    </a>
+                </li>
+
+                {% if user.is_authenticated %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'dashboard' %}">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'logout' %}">
+                        Logout
+                    </a>
+                </li>
+
+                {% else %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'login' %}">
+                        Login
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'register' %}">
+                        Register
+                    </a>
+                </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+{% if messages %}
+
+<div class="container mt-3">
+
+    {% for message in messages %}
+
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+
+        {{ message }}
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+
+{% block content %}
+
+{% endblock %}
+
+
+
+<footer class="royal-footer mt-5">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-md-4">
+
+                <h3 class="mb-3">
+                    Royal Stay
+                </h3>
+
+                <p>
+                    Experience Luxury, Comfort and Premium Hospitality.
+                </p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h4 class="mb-3">
+                    Quick Links
+                </h4>
+
+                <ul class="list-unstyled">
+
+                    <li>
+                        <a href="{% url 'home' %}" class="text-white text-decoration-none">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'rooms' %}" class="text-white text-decoration-none">
+                            Rooms
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'login' %}" class="text-white text-decoration-none">
+                            Login
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h4 class="mb-3">
+                    Contact
+                </h4>
+
+                <p>Email : info@royalstay.com</p>
+
+                <p>Phone : +91 9876543210</p>
+
+                <p>Open 24 × 7</p>
+
+            </div>
+
+        </div>
+
+        <hr class="border-light">
+
+        <div class="text-center">
+
+            © 2026 Royal Stay Luxury Hotel. All Rights Reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

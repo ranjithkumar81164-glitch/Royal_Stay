@@ -1,0 +1,246 @@
+{% extends "Royal_Stay/base.html" %}
+
+
+{% block content %}
+
+<section class="rooms-header">
+<div class="container text-center">
+<h1>
+Luxury Rooms
+</h1>
+<p>
+Choose your perfect room for a royal stay experience.
+</p>
+
+</div>
+</section>
+<div class="container py-5">
+
+<form method="GET" class="search-box mb-5">
+
+
+<div class="row g-3">
+
+
+<div class="col-md-6">
+
+
+<input 
+type="text"
+name="q"
+class="form-control form-control-lg"
+placeholder="Search room..."
+value="{{query|default:''}}">
+
+
+</div>
+
+
+
+<div class="col-md-4">
+
+
+<select name="type"
+class="form-control form-control-lg">
+
+
+<option value="">
+All Room Types
+</option>
+
+
+<option value="Standard">
+Standard
+</option>
+
+
+<option value="Deluxe">
+Deluxe
+</option>
+
+
+<option value="Premium">
+Premium
+</option>
+
+
+<option value="Suite">
+Suite
+</option>
+
+
+<option value="Executive">
+Executive
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+<div class="col-md-2">
+
+
+<button class="btn royal-btn w-100">
+
+Search
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+</form>
+
+
+
+
+
+
+<div class="row">
+
+
+
+{% for room in rooms %}
+
+
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+
+
+<div class="room-card">
+
+
+
+<img src="{{room.image.url}}"
+class="img-fluid"
+alt="{{room.room_name}}">
+
+
+
+<div class="room-content">
+
+
+
+<h3>
+
+{{room.room_name}}
+
+</h3>
+
+
+
+<p class="room-type">
+
+{{room.room_type}}
+
+</p>
+
+
+
+
+<div class="room-info">
+
+
+<p>
+🛏 {{room.bed}}
+</p>
+
+
+<p>
+📐 {{room.room_size}}
+</p>
+
+
+<p>
+👥 {{room.guests}} Guests
+</p>
+
+
+</div>
+
+
+
+
+
+<h4 class="price">
+
+₹ {{room.price}} / Night
+
+</h4>
+
+
+
+<div class="rating">
+
+⭐ {{room.rating}}
+
+</div>
+
+
+
+
+<a href="{% url 'room_details' room.id %}"
+class="btn royal-btn mt-3">
+
+View Room
+
+</a>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+{% empty %}
+
+
+
+<div class="text-center">
+
+
+<h3>
+No Rooms Found
+</h3>
+
+
+<p>
+Try changing your search filter.
+</p>
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+</div>
+
+
+
+{% endblock %}

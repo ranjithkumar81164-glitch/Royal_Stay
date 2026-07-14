@@ -1,0 +1,276 @@
+{% extends "Royal_Stay/base.html" %}
+
+
+{% block content %}
+
+
+
+<section class="dashboard-section">
+
+
+<div class="container py-5">
+
+
+
+<h1 class="text-center section-title">
+
+My Dashboard
+
+</h1>
+
+
+
+<p class="text-center mb-5">
+
+Welcome, {{request.user.username}} 👑
+
+</p>
+
+
+
+
+
+{% if bookings %}
+
+
+
+<div class="row">
+
+
+
+{% for booking in bookings %}
+
+
+
+<div class="col-lg-6 mb-4">
+
+
+
+<div class="dashboard-card">
+
+
+
+<div class="row g-0">
+
+
+
+<div class="col-md-5">
+
+
+
+<img src="{{booking.room.image.url}}"
+class="img-fluid dashboard-image"
+alt="{{booking.room.room_name}}">
+
+
+
+</div>
+
+
+
+
+
+<div class="col-md-7">
+
+
+
+<div class="p-4">
+
+
+
+<h3>
+
+{{booking.room.room_name}}
+
+</h3>
+
+
+
+<p>
+
+{{booking.room.room_type}} Room
+
+</p>
+
+
+
+
+<hr>
+
+
+
+
+<p>
+
+<strong>Booking ID:</strong>
+
+#{{booking.id}}
+
+</p>
+
+
+
+
+<p>
+
+<strong>Check In:</strong>
+
+{{booking.check_in}}
+
+</p>
+
+
+
+
+<p>
+
+<strong>Check Out:</strong>
+
+{{booking.check_out}}
+
+</p>
+
+
+
+
+<p>
+
+<strong>Guests:</strong>
+
+{{booking.guests}}
+
+</p>
+
+
+
+
+<p>
+
+<strong>Total:</strong>
+
+₹ {{booking.total_amount}}
+
+</p>
+
+
+
+
+<p>
+
+<strong>Status:</strong>
+
+
+{% if booking.payment_status == "Paid" %}
+
+
+<span class="badge bg-success">
+
+Paid
+
+</span>
+
+
+{% else %}
+
+
+<span class="badge bg-warning text-dark">
+
+Pending
+
+</span>
+
+
+{% endif %}
+
+
+
+</p>
+
+
+
+<p class="text-muted">
+
+Booked On:
+
+{{booking.booked_on|date:"d M Y"}}
+
+</p>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+{% else %}
+
+
+
+<div class="text-center empty-box">
+
+
+
+<h3>
+
+No Bookings Found
+
+</h3>
+
+
+<p>
+
+You have not booked any rooms yet.
+
+</p>
+
+
+
+<a href="{% url 'rooms' %}"
+class="btn royal-btn">
+
+Book Your Room
+
+</a>
+
+
+
+</div>
+
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</section>
+
+
+
+{% endblock %}

@@ -1,0 +1,204 @@
+{% extends "Royal_Stay/base.html" %}
+
+
+{% block content %}
+
+
+
+<section class="booking-section">
+
+
+<div class="container py-5">
+
+
+
+<div class="row justify-content-center">
+
+<div class="col-lg-5 mb-4">
+
+
+
+<div class="booking-card">
+
+<img src="{{room.image.url}}"
+class="img-fluid"
+alt="{{room.room_name}}">
+
+
+
+<div class="p-4">
+
+
+
+<h2>
+
+{{room.room_name}}
+
+</h2>
+
+
+
+<p>
+
+{{room.room_type}} Room
+
+</p>
+
+
+
+<h4 class="price">
+
+₹ {{room.price}} / Night
+
+</h4>
+
+
+
+<p>
+
+⭐ {{room.rating}} Rating
+
+</p>
+
+
+
+<hr>
+
+<p>
+🛏 {{room.bed}}
+</p>
+
+
+<p>
+📐 {{room.room_size}}
+</p>
+<p>
+👥 Maximum {{room.guests}} Guests
+</p>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+<div class="col-lg-6">
+
+
+
+<div class="booking-form-card">
+
+
+
+<h2 class="text-center mb-4">
+
+Complete Your Booking
+
+</h2>
+
+<form method="POST">
+{% csrf_token %}
+<div class="mb-3">
+<label class="form-label">
+
+Check In Date
+
+</label>
+
+
+{{form.check_in}}
+
+
+</div>
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Check Out Date
+
+</label>
+
+
+{{form.check_out}}
+
+
+</div>
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Number of Guests
+
+</label>
+
+
+{{form.guests}}
+
+
+</div>
+
+
+
+
+
+
+{% if form.errors %}
+
+
+<div class="alert alert-danger">
+
+
+{{form.errors}}
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+<button type="submit"
+class="btn royal-btn w-100 btn-lg">
+
+
+Continue To Payment
+
+
+</button>
+
+
+
+
+</form>
+
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+{% endblock %}
