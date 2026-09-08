@@ -1,4 +1,0 @@
-Django==6.0.6
-Pillow
-gunicorn
-whitenoise

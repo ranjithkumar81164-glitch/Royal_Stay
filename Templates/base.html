@@ -1,0 +1,24 @@
+{% load static %}
+
+<!Doctype html>
+
+<html>  
+<head>
+    <title>
+
+        Employees_managment
+    </title>
+     <link
+        rel="stylesheet"
+        href="{% static 'employees/css/style.css' %}"
+    >
+
+</head>
+<nav>
+    <a href="{%url 'employees_list' %}">
+
+    </a>
+
+    {% if user.isautheSSnticted%}
+</nav>
+</html>

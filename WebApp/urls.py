@@ -29,6 +29,12 @@ from django.conf.urls.static import static
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("Royal_Stay.urls")),
+    path('apis/',include('Employees.urls')),
+    path('eco/',include('Employees_managment.urls')),
+
+    
+    
+    
 ]
 
 if settings.DEBUG:

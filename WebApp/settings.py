@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-f8v04&($yzstpxwxb&phs4lig8-0eudmgfd6%txbb1ld0*tj$1'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -38,6 +38,12 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'Royal_Stay',
+    'Employees',
+    'rest_framework',
+    'Employees_managment',
+    
+    
+    
     
         
 ]
@@ -79,7 +85,7 @@ WSGI_APPLICATION = 'WebApp.wsgi.application'
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
-        "NAME": "yashu",
+        "NAME": "Ranjith",
         "USER": "root",
         "PASSWORD": "Ranjith@05",
         "HOST": "localhost",
@@ -135,3 +141,4 @@ LOGIN_REDIRECT_URL = '/'
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 ALLOWED_HOSTS = ["*"]
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
